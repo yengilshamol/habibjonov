@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Job Finder Pro - Premium Career Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. PREMIUM VARIABLES & CORE DESIGN SYSTEM
+           ========================================================================== */
+        :root {
+            --bg-dark: #060919;
+            --bg-card: rgba(13, 18, 41, 0.7);
+            --bg-card-hover: rgba(22, 30, 69, 0.85);
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.5);
+            --secondary: #a855f7;
+            --secondary-glow: rgba(168, 85, 247, 0.5);
+            --accent: #06b6d4;
+            --accent-glow: rgba(6, 182, 212, 0.5);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --white: #ffffff;
+            --success-color: #16a34a;
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-grad: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+            --neon-grad: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-premium: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .light-mode {
+            --bg-dark: #f1f5f9;
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --bg-card-hover: rgba(255, 255, 255, 0.95);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --glass-border: rgba(0, 0, 0, 0.08);
+            --glass-grad: linear-gradient(135deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.005) 100%);
+            --shadow-premium: 0 20px 40px -15px rgba(15, 23, 42, 0.1);
+        }
+
+        /* ==========================================================================
+           2. RESET & BASE STYLES
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--bg-dark);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            transition: background-color 0.5s ease;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+            top: -200px;
+            left: -200px;
+            z-index: -1;
+            pointer-events: none;
+            animation: floatingBackground 15s infinite alternate ease-in-out;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--secondary-glow) 0%, transparent 70%);
+            top: 40%;
+            right: -200px;
+            z-index: -1;
+            pointer-events: none;
+            animation: floatingBackground 20s infinite alternate-reverse ease-in-out;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; }
+
+        /* ==========================================================================
+           3. GLOBAL REUSABLE COMPONENTS & UTILITIES
+           ========================================================================== */
+        .container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--neon-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .btn-premium {
+            background: var(--neon-grad);
+            color: var(--white);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-premium:hover::before { opacity: 1; }
+        .btn-premium:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: var(--shadow-premium);
+            transition: var(--transition-smooth);
+        }
+
+        .glass-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 30px 60px -15px rgba(99, 102, 241, 0.15);
+            transform: translateY(-5px);
+        }
+
+        /* ==========================================================================
+           4. LAYOUT: NAVBAR & PROGRESS BAR
+           ========================================================================== */
+        #scroll-progress {
+            position: fixed;
+            top: 0; left: 0; width: 0%; height: 4px;
+            background: var(--neon-grad);
+            z-index: 10001;
+            transition: width 0.1s ease-out;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 85px;
+            z-index: 10000;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar.scrolled {
+            height: 70px;
+            background: rgba(6, 9, 25, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--neon-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 0; height: 2px;
+            background: var(--neon-grad);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-main);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mode-toggle, .notif-toggle {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            width: 40px; height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-main);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .mode-toggle:hover, .notif-toggle:hover {
+            background: rgba(255,255,255,0.12);
+            color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -2px; right: -2px;
+            background: red;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        /* ==========================================================================
+           5. HERO SECTION & SEARCH ARCHITECTURE
+           ========================================================================== */
+        .hero-section {
+            padding: 180px 0 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+        }
+
+        .hero-section h1 span.gradient-text {
+            background: var(--neon-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 45px auto;
+            line-height: 1.6;
+        }
+
+        .search-container {
+            max-width: 850px;
+            margin: 0 auto 30px auto;
+            background: rgba(13, 18, 41, 0.5);
+            border: 1px solid var(--glass-border);
+            padding: 10px;
+            border-radius: 20px;
+            backdrop-filter: blur(25px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-premium);
+            position: relative;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            padding: 0 15px;
+            gap: 12px;
+            border-right: 1px solid var(--glass-border);
+        }
+
+        .search-box:last-of-type { border-right: none; }
+
+        .search-box i { color: var(--primary); font-size: 1.2rem; }
+
+        .search-box input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 1rem;
+            font-family: var(--font-main);
+        }
+
+        .search-box input::placeholder { color: var(--text-muted); }
+
+        .suggestions-box {
+            position: absolute;
+            top: 105%; left: 0; width: 100%;
+            background: var(--bg-dark);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            z-index: 999;
+            display: none;
+            max-height: 250px;
+            overflow-y: auto;
+            text-align: left;
+            box-shadow: var(--shadow-premium);
+        }
+
+        .suggestion-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .suggestion-item:hover {
+            background: rgba(255,255,255,0.05);
+            color: var(--primary);
+        }
+
+        .popular-tags {
+            margin-bottom: 60px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            padding: 8px 18px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            color: var(--text-muted);
+        }
+
+        .tag:hover, .tag.active {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Stats Counter Architecture */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .stat-card h3 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: var(--neon-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ==========================================================================
+           6. MAIN MARKETPLACE: JOBS & FILTER ARCHITECTURE
+           ========================================================================== */
+        .main-marketplace {
+            padding: 100px 0;
+        }
+
+        .marketplace-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* Dynamic Sidebar Filter */
+        .filter-sidebar {
+            position: sticky;
+            top: 110px;
+        }
+
+        .filter-group {
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 25px;
+        }
+
+        .filter-group:last-child { border: none; padding: 0; margin: 0; }
+
+        .filter-group h4 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+
+        .checkbox-label:hover { color: var(--text-main); }
+
+        .checkbox-label input {
+            accent-color: var(--primary);
+            width: 18px; height: 18px;
+        }
+
+        /* Control Bar */
+        .jobs-control-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .jobs-count { color: var(--text-muted); font-weight: 500; }
+        .jobs-count span { color: var(--text-main); font-weight: 700; }
+
+        .sort-dropdown select {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-family: var(--font-main);
+            cursor: pointer;
+        }
+
+        /* Jobs Grid & High End Card Styling */
+        .jobs-list-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .job-card {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .comp-logo-box {
+            width: 65px; height: 65px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .job-details-meta h3 {
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+            font-weight: 700;
+            transition: var(--transition-smooth);
+        }
+
+        .job-details-meta h3:hover { color: var(--primary); }
+
+        .job-info-line {
+            display: flex;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .job-info-line span { display: flex; align-items: center; gap: 6px; }
+
+        .job-tags-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .job-mini-tag {
+            background: rgba(255,255,255,0.04);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .job-card-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 15px;
+        }
+
+        .action-icon-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+        }
+
+        .icon-btn:hover, .icon-btn.active {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.5);
+            transform: scale(1.05);
+        }
+
+        .icon-btn.save-btn:hover, .icon-btn.save-btn.active {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .load-more-trigger {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* ==========================================================================
+           7. AI EXPERT CAREER SUITE ARCHITECTURE
+           ========================================================================== */
+        .ai-career-suite {
+            padding: 100px 0;
+            background: radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.05) 0%, transparent 80%);
+        }
+
+        .ai-grid-menu {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .ai-menu-card {
+            cursor: pointer;
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .ai-menu-card i {
+            font-size: 2.5rem;
+            background: var(--neon-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .ai-menu-card h3 { font-size: 1.3rem; margin-bottom: 10px; font-weight: 700; }
+        .ai-menu-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        .ai-engine-playground {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .ai-output-box {
+            background: rgba(5, 7, 18, 0.9);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 30px;
+            font-family: 'Courier New', Courier, monospace;
+            min-height: 200px;
+            margin-top: 25px;
+            position: relative;
+            color: #10b981;
+        }
+
+        /* ==========================================================================
+           8. CORE BUSINESS COMPONENTS (COMPANIES, SALARY, CV BUILDER)
+           ========================================================================== */
+        .companies-section { padding: 100px 0; }
+        .companies-slider {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        .company-card { text-align: center; }
+        .company-card .comp-logo-big {
+            width: 80px; height: 80px;
+            margin: 0 auto 20px auto;
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: var(--accent);
+        }
+        .comp-rating { color: #f59e0b; margin: 10px 0; font-size: 0.9rem; }
+        .verified-badge {
+            display: inline-block;
+            color: #0284c7;
+            font-size: 11px;
+            background: #e0f2fe;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        /* Salary Calculator */
+        .salary-section { padding: 100px 0; }
+        .salary-box-layout {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .form-control {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .form-control label { font-weight: 600; font-size: 0.95rem; }
+        .form-control select, .form-control input, .form-control textarea {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            padding: 14px;
+            border-radius: 10px;
+            color: var(--text-main);
+            font-family: var(--font-main);
+            transition: var(--transition-smooth);
+        }
+        .form-control select:focus, .form-control input:focus, .form-control textarea:focus {
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.07);
+        }
+        .salary-result-pane {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-left: 1px solid var(--glass-border);
+            padding-left: 30px;
+            text-align: center;
+        }
+
+        /* Resume Builder Dashboard */
+        .resume-section { padding: 100px 0; }
+        .resume-dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .resume-preview-panel {
+            background: var(--white);
+            color: #334155;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-premium);
+            min-height: 500px;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 100px 0;
+            background: rgba(255,255,255,0.01);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .feature-card {
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        /* ==========================================================================
+           9. FIXED PRICING ARCHITECTURE (TUZATILGAN QISM)
+           ========================================================================== */
+        .pricing-section { padding: 100px 0; }
+        .pricing-section .container {
+            padding: 0 24px;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: stretch;
+        }
+        .pricing-card {
+            text-align: center;
+            position: relative;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .pricing-card.popular {
+            border-color: var(--primary);
+            transform: scale(1.03);
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.2);
+        }
+        .pricing-card.popular:hover { 
+            transform: scale(1.05) translateY(-5px); 
+        }
+        .price-tag { font-size: 2.5rem; font-weight: 800; margin: 20px 0; background: var(--neon-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* Testimonials Slider */
+        .testimonials-section { padding: 100px 0; }
+        .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .user-meta-info { display: flex; align-items: center; gap: 15px; margin-top: 20px; }
+        .user-avatar-placeholder { width: 45px; height: 45px; border-radius: 50%; background: var(--neon-grad); display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; }
+
+        /* FAQ Accordion Architecture */
+        .faq-section { padding: 100px 0; }
+        .faq-layout { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+        .faq-item { background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: 14px; overflow: hidden; transition: var(--transition-smooth); }
+        .faq-header { padding: 22px 30px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; font-size: 1.05rem; }
+        .faq-header i { transition: var(--transition-smooth); }
+        .faq-body { padding: 0 30px; max-height: 0; overflow: hidden; transition: max-height 0.3s cubic-bezier(0, 1, 0, 1); color: var(--text-muted); line-height: 1.6; }
+        .faq-item.active .faq-body { max-height: 1000px; padding-bottom: 22px; transition: max-height 0.5s ease-in-out; }
+        .faq-item.active .faq-header i { transform: rotate(180deg); color: var(--primary); }
+
+        /* Blog Grid */
+        .blog-section { padding: 100px 0; }
+        .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .blog-card { overflow: hidden; padding: 0; }
+        .blog-thumb { height: 200px; background: linear-gradient(45deg, var(--primary-glow), var(--secondary-glow)); position: relative; }
+        .blog-content { padding: 25px; }
+        .blog-content h3 { font-size: 1.2rem; margin-bottom: 12px; font-weight: 700; }
+
+        /* Contact Section */
+        .contact-section { padding: 100px 0; }
+        .contact-layout { max-width: 700px; margin: 0 auto; }
+
+        /* ==========================================================================
+           10. LAYOUT: FOOTER & TOAST & BACK TO TOP
+           ========================================================================== */
+        footer {
+            background: #03050c;
+            border-top: 1px solid var(--glass-border);
+            padding: 80px 0 30px 0;
+            color: var(--text-muted);
+        }
+        .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 50px; margin-bottom: 50px; }
+        .footer-col h4 { color: var(--text-main); font-size: 1.1rem; margin-bottom: 20px; font-weight: 600; }
+        .footer-col ul { display: flex; flex-direction: column; gap: 12px; }
+        .footer-col ul a:hover { color: var(--primary); padding-left: 5px; transition: var(--transition-smooth); }
+        .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 30px; font-size: 0.9rem; }
+
+        /* Real Time Toast System */
+        #toast-container { position: fixed; bottom: 30px; left: 30px; z-index: 99999; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: var(--bg-card); border-left: 4px solid var(--primary); padding: 16px 25px; border-radius: 8px; box-shadow: var(--shadow-premium); display: flex; align-items: center; gap: 12px; animation: slideRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; backdrop-filter: blur(10px); }
+
+        /* Back to Top System */
+        #back-to-top { position: fixed; bottom: 30px; right: 30px; width: 45px; height: 45px; background: var(--neon-grad); border: none; border-radius: 12px; color: var(--white); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; visibility: hidden; transition: var(--transition-smooth); z-index: 9999; box-shadow: 0 5px 15px var(--primary-glow); }
+        #back-to-top.visible { opacity: 1; visibility: visible; }
+        #back-to-top:hover { transform: translateY(-5px); }
+
+        /* ==========================================================================
+           11. MODAL SYSTEM (TO'LOV VA KARTA OYNASI)
+           ========================================================================== */
+        .modal-overlay { 
+            position: fixed; 
+            top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(3,5,12,0.85); 
+            backdrop-filter: blur(15px); 
+            z-index: 100000; 
+            display: flex; align-items: center; justify-content: center; 
+            opacity: 0; visibility: hidden; 
+            transition: var(--transition-smooth); 
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-box { width: 100%; max-width: 450px; transform: scale(0.9); transition: var(--transition-smooth); }
+        .modal-overlay.active .modal-box { transform: scale(1); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .close-modal { cursor: pointer; font-size: 1.2rem; color: var(--text-muted); transition: var(--transition-smooth); }
+        .close-modal:hover { color: #ef4444; }
+
+        /* Chek (Receipt) dizayni */
+        .receipt-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px dashed var(--glass-border);
+            padding: 24px;
+            border-radius: 16px;
+            text-align: center;
+            display: none;
+        }
+        .receipt-card.active {
+            display: block;
+            animation: zoomIn 0.4s ease forwards;
+        }
+        .success-icon {
+            font-size: 3rem;
+            color: var(--success-color);
+            margin-bottom: 15px;
+        }
+
+        /* ==========================================================================
+           12. WIDGETS: AI LIVE CHAT BOT
+           ========================================================================== */
+        #chat-widget-wrapper { position: fixed; bottom: 30px; right: 90px; z-index: 9999; }
+        .chat-trigger-btn { width: 55px; height: 55px; border-radius: 50%; background: var(--neon-grad); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.5rem; cursor: pointer; box-shadow: 0 10px 25px var(--primary-glow); transition: var(--transition-smooth); }
+        .chat-trigger-btn:hover { transform: rotate(15deg) scale(1.05); }
+        .chat-window { position: absolute; bottom: 70px; right: 0; width: 380px; height: 500px; display: none; flex-direction: column; overflow: hidden; }
+        .chat-window.active { display: flex; animation: zoomIn 0.3s ease; }
+        .chat-header { background: var(--neon-grad); padding: 20px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+        .chat-messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: rgba(5,7,18,0.95); }
+        .chat-msg { max-width: 80%; padding: 10px 16px; border-radius: 14px; font-size: 0.9rem; line-height: 1.4; }
+        .chat-msg.bot { background: rgba(255,255,255,0.05); align-self: flex-start; border-bottom-left-radius: 2px; }
+        .chat-msg.user { background: var(--primary); color: var(--white); align-self: flex-end; border-bottom-right-radius: 2px; }
+        .chat-input-row { padding: 15px; border-top: 1px solid var(--glass-border); display: flex; gap: 10px; background: var(--bg-card); }
+        .chat-input-row input { flex: 1; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 8px; padding: 10px 15px; color: var(--white); font-family: var(--font-main); }
+        .chat-suggestions-chips { display: flex; gap: 8px; padding: 10px 20px; background: rgba(5,7,18,0.95); overflow-x: auto; font-size: 0.75rem; border-top: 1px solid rgba(255,255,255,0.02); }
+        .chat-chip { background: rgba(99, 102, 241, 0.15); color: var(--primary); padding: 4px 10px; border-radius: 100px; cursor: pointer; white-space: nowrap; transition: var(--transition-smooth); }
+        .chat-chip:hover { background: var(--primary); color: var(--white); }
+
+        /* ==========================================================================
+           13. ADVANCED ANIMATION ENGINE KEYFRAMES
+           ========================================================================== */
+        @keyframes floatingBackground { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(100px, 50px) scale(1.2); } }
+        @keyframes slideRight { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* ==========================================================================
+           14. HIGHLY OPTIMIZED RESPONSIVE DESIGN
+           ========================================================================== */
+        @media (max-width: 1200px) {
+            .pricing-grid { grid-template-columns: repeat(2, 1fr) !important; }
+            .blog-grid, .testimonials-container, .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .companies-slider { grid-template-columns: repeat(3, 1fr); }
+            .hero-section h1 { font-size: 3.5rem; }
+        }
+        @media (max-width: 992px) {
+            .marketplace-layout, .salary-box-layout, .resume-dashboard { grid-template-columns: 1fr; }
+            .filter-sidebar { display: none; position: fixed; top: 0; left: -100%; width: 300px; height: 100%; z-index: 100001; background: var(--bg-dark); padding: 30px; box-shadow: var(--shadow-premium); transition: var(--transition-smooth); overflow-y: auto; }
+            .filter-sidebar.active { left: 0; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: fixed; top: 85px; left: 0; width: 100%; background: var(--bg-dark); flex-direction: column; padding: 30px; gap: 20px; border-bottom: 1px solid var(--glass-border); }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .blog-grid, .testimonials-container, .features-grid, .companies-slider { grid-template-columns: 1fr; }
+            .hero-section h1 { font-size: 2.8rem; }
+            .search-container { flex-direction: column; padding: 15px; }
+            .search-box { width: 100%; border-right: none; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; }
+            .job-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+            .job-card-actions { align-items: center; width: 100%; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .pricing-grid { grid-template-columns: 1fr !important; }
+            .pricing-card.popular { transform: scale(1) !important; }
+            .pricing-card.popular:hover { transform: translateY(-5px) !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-progress"></div>
+    <div id="toast-container"></div>
+    <button id="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-brain"></i> AI Job Finder Pro
+            </a>
+            <div class="nav-links" id="main-nav-links">
+                <a href="#" class="active">Home</a>
+                <a href="#jobs-section">Jobs</a>
+                <a href="#companies-section">Companies</a>
+                <a href="#ai-suite-section">AI Career</a>
+                <a href="#resume-section">Resume Builder</a>
+                <a href="#salary-section">Salary</a>
+                <a href="#blog-section">Blog</a>
+                <a href="#contact-section">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <div class="notif-toggle" onclick="toggleNotifications()" title="Notifications">
+                    <i class="far fa-bell"></i>
+                    <span class="notif-badge"></span>
+                </div>
+                <div class="mode-toggle" id="theme-btn" title="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <button class="btn-premium" style="padding: 10px 20px; font-size: 0.85rem;" onclick="openModal('login-modal')">Login</button>
+                <i class="fas fa-bars mobile-menu-btn" onclick="toggleMobileMenu()"></i>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <h1>Find Your Dream Job <br><span class="gradient-text" id="typing-hero-target"></span></h1>
+            <p class="hero-p">Leverage next-generation AI architecture to analyze, match, and secure high-compensation roles globally. Your complete executive career ecosystem.</p>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-keyword" placeholder="Job title, keywords..." oninput="handleSearchSuggestions()">
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <input type="text" id="search-location" placeholder="Location or 'Remote'...">
+                </div>
+                <button class="btn-premium" onclick="executeAdvancedSearch()"><i class="fas fa-robot"></i> AI Search</button>
+                <div class="suggestions-box" id="suggestions-dropdown"></div>
+            </div>
+
+            <div class="popular-tags" id="dynamic-popular-tags"></div>
+
+            <div class="stats-grid reveal">
+                <div class="stat-card">
+                    <h3 class="counter" data-target="1000000">0</h3>
+                    <p>Live Verified Roles</p>
+                </div>
+                <div class="stat-card">
+                    <h3 class="counter" data-target="500000">0</h3>
+                    <p>Active Professionals</p>
+                </div>
+                <div class="stat-card">
+                    <h3 class="counter" data-target="50000">0</h3>
+                    <p>Global Enterprises</p>
+                </div>
+                <div class="stat-card">
+                    <h3 class="counter" data-target="99">0</h3>
+                    <p>AI Match Success %</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="features-section reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>Engineered for Modern Careers</h2>
+                <p>A decentralized pipeline that automates discovery, vetting, and applications.</p>
+            </div>
+            <div class="features-grid">
+                <div class="glass-card feature-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>AI Vector Matching</h3>
+                    <p>Matches semantic context of skills against deep enterprise taxonomy.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Verified Corporates Only</h3>
+                    <p>Zero spam. Cryptographically verified multi-point enterprise verification.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>Remote Infrastructure</h3>
+                    <p>Built globally for borderless talent pools and asynchronous workflows.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="main-marketplace reveal" id="jobs-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Explore Premier Positions</h2>
+                <p>Filter through live premium opportunities across cutting-edge technology stacks.</p>
+            </div>
+
+            <div class="marketplace-layout">
+                <aside class="glass-card filter-sidebar">
+                    <div class="filter-group">
+                        <h4>Job Categories</h4>
+                        <div id="category-filter-list"></div>
+                    </div>
+                    <div class="filter-group">
+                        <h4>Experience Level</h4>
+                        <label class="checkbox-label"><input type="checkbox" value="Junior" class="filter-exp"> Junior (0-2 yrs)</label>
+                        <label class="checkbox-label"><input type="checkbox" value="Mid" class="filter-exp"> Mid-Level (2-5 yrs)</label>
+                        <label class="checkbox-label"><input type="checkbox" value="Senior" class="filter-exp"> Senior (5-8 yrs)</label>
+                        <label class="checkbox-label"><input type="checkbox" value="Lead/Executive" class="filter-exp"> Lead / Executive (8+ yrs)</label>
+                    </div>
+                    <div class="filter-group">
+                        <h4>Work Environment</h4>
+                        <label class="checkbox-label"><input type="checkbox" value="Remote" class="filter-location-type"> Remote</label>
+                        <label class="checkbox-label"><input type="checkbox" value="Hybrid" class="filter-location-type"> Hybrid</label>
+                        <label class="checkbox-label"><input type="checkbox" value="Onsite" class="filter-location-type"> Onsite</label>
+                    </div>
+                </aside>
+
+                <main>
+                    <div class="jobs-control-bar">
+                        <div class="jobs-count">Showing <span id="displayed-jobs-count">0</span> of <span id="total-jobs-count">100</span> Opportunities</div>
+                        <div class="sort-dropdown">
+                            <select id="jobs-sort-engine" onchange="applyFiltersAndSort()">
+                                <option value="default">Default Algorithm</option>
+                                <option value="salary-high">Highest Compensation</option>
+                                <option value="salary-low">Lowest Compensation</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="jobs-list-container" id="global-jobs-renderer"></div>
+
+                    <div class="load-more-trigger">
+                        <button class="btn-secondary" id="load-more-btn" onclick="triggerInfiniteScroll()">Load Additional Positions</button>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <section class="ai-career-suite reveal" id="ai-suite-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Quantum AI Career Suite</h2>
+                <p>Interact with enterprise-grade automated neural nodes for extreme career acceleration.</p>
+            </div>
+
+            <div class="ai-grid-menu">
+                <div class="glass-card ai-menu-card" onclick="triggerAISuite('resume')">
+                    <i class="fas fa-file-invoice"></i>
+                    <h3>Neural Resume Analyzer</h3>
+                    <p>Scan ATS gaps instantly.</p>
+                </div>
+                <div class="glass-card ai-menu-card" onclick="triggerAISuite('advice')">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Executive Strategic Advice</h3>
+                    <p>Algorithmic career navigation paths.</p>
+                </div>
+                <div class="glass-card ai-menu-card" onclick="triggerAISuite('gap')">
+                    <i class="fas fa-code-branch"></i>
+                    <h3>Skill Gap Detection Matrix</h3>
+                    <p>Map technological market demand.</p>
+                </div>
+                <div class="glass-card ai-menu-card" onclick="triggerAISuite('interview')">
+                    <i class="fas fa-comments"></i>
+                    <h3>Simulated Mock Interview</h3>
+                    <p>Contextual technical prompts.</p>
+                </div>
+                <div class="glass-card ai-menu-card" onclick="triggerAISuite('roadmap')">
+                    <i class="fas fa-map-signs"></i>
+                    <h3>Hyper-Personalized Roadmap</h3>
+                    <p>Curated architectural milestone maps.</p>
+                </div>
+                <div class="glass-card ai-menu-card" onclick="triggerAISuite('estimator')">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Neural Comp Estimator</h3>
+                    <p>Realtime predictive market value.</p>
+                </div>
+            </div>
+
+            <div class="ai-engine-playground">
+                <div class="glass-card">
+                    <h3 id="ai-suite-title" style="margin-bottom:15px;">System Ready. Select an AI Node Module Above.</h3>
+                    <p id="ai-suite-desc" style="color:var(--text-muted); margin-bottom:20px;">The AI system will run simulated analysis, matrix processing, and return data arrays.</p>
+                    <div class="form-control" id="ai-input-wrapper" style="display:none;">
+                        <label id="ai-input-label">Provide Input Parameter Data</label>
+                        <textarea id="ai-suite-input-field" rows="4" placeholder="Paste structural text context here..."></textarea>
+                        <button class="btn-premium" style="margin-top:15px;" onclick="processAIComputation()">Compute Neural Output</button>
+                    </div>
+                    <div class="ai-output-box" id="ai-terminal-output">// Neural interface idle. Standing by...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="companies-section reveal" id="companies-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Top Tier Verified Companies</h2>
+                <p>Direct premium application channels into leading enterprises and Fortune 500 giants.</p>
+            </div>
+            <div class="companies-slider" id="global-companies-renderer"></div>
+        </div>
+    </section>
+
+    <section class="salary-section reveal" id="salary-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Algorithmic Compensation Calculator</h2>
+                <p>Compute market-clearing compensation packets based on global telemetry metrics.</p>
+            </div>
+            <div class="glass-card salary-box-layout">
+                <div>
+                    <div class="form-control">
+                        <label>Core Technical Specialization</label>
+                        <select id="calc-skill">
+                            <option value="Frontend">Frontend Engineering</option>
+                            <option value="Backend">Backend Infrastructure</option>
+                            <option value="Full Stack">Full Stack Systems</option>
+                            <option value="AI / ML">Artificial Intelligence / ML</option>
+                            <option value="DevOps">DevOps / Cloud Architecture</option>
+                        </select>
+                    </div>
+                    <div class="form-control">
+                        <label>Experience Matrix Duration</label>
+                        <select id="calc-exp">
+                            <option value="Junior">Junior Track (0-2 Yrs)</option>
+                            <option value="Mid">Mid Track (2-5 Yrs)</option>
+                            <option value="Senior">Senior Executive Track (5-8 Yrs)</option>
+                            <option value="Lead">Principal / Lead (8+ Yrs)</option>
+                        </select>
+                    </div>
+                    <div class="form-control">
+                        <label>Geographical Jurisdiction</label>
+                        <select id="calc-country">
+                            <option value="US">United States (USD)</option>
+                            <option value="EU">European Union (EUR)</option>
+                            <option value="UK">United Kingdom (GBP)</option>
+                            <option value="Remote-Global">Borderless Global Pool</option>
+                        </select>
+                    </div>
+                    <button class="btn-premium" style="width:100%; justify-content:center;" onclick="calculateCompensationData()">Run Analytics Pipeline</button>
+                </div>
+                <div class="salary-result-pane">
+                    <i class="fas fa-coins" style="font-size:3.5rem; margin-bottom:20px; color:var(--accent);"></i>
+                    <h3 style="color:var(--text-muted); font-size:1rem; text-transform:uppercase;">Estimated Base Compensation</h3>
+                    <h2 id="salary-output-display" style="font-size:3rem; font-weight:800; background:var(--neon-grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin:10px 0;">$0</h2>
+                    <p style="color:var(--text-muted); font-size:0.85rem;">Includes health equity options, premium allowances, and performance incentive bonuses.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="resume-section reveal" id="resume-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Dynamic Realtime Resume Builder</h2>
+                <p>Generate highly structured, ATS-optimized executive portfolios on the fly.</p>
+            </div>
+            <div class="resume-dashboard">
+                <div class="glass-card">
+                    <h3 style="margin-bottom:20px;">Portfolio Context Variables</h3>
+                    <div class="form-control">
+                        <label>Full Name</label>
+                        <input type="text" id="cv-name" value="Alex Mercer" oninput="updateCVPreview()">
+                    </div>
+                    <div class="form-control">
+                        <label>Contact Endpoint Email</label>
+                        <input type="email" id="cv-email" value="alex.mercer@neural.io" oninput="updateCVPreview()">
+                    </div>
+                    <div class="form-control">
+                        <label>Comms Routing Phone</label>
+                        <input type="text" id="cv-phone" value="+1 (555) 019-2831" oninput="updateCVPreview()">
+                    </div>
+                    <div class="form-control">
+                        <label>Core Strategic Skill Array (Comma separated)</label>
+                        <input type="text" id="cv-skills" value="JavaScript, TypeScript, React, Next.js, Node.js, GraphQL, Docker" oninput="updateCVPreview()">
+                    </div>
+                    <div class="form-control">
+                        <label>Professional Chronicle Record</label>
+                        <textarea id="cv-exp" rows="3" oninput="updateCVPreview()">Senior Frontend Architect at Stripe (2023-2026). Engineered core transaction dashboard scaling to 10M+ users.</textarea>
+                    </div>
+                    <div class="form-control">
+                        <label>Academic Foundations</label>
+                        <textarea id="cv-edu" rows="2" oninput="updateCVPreview()">M.S. Computer Science - Stanford University</textarea>
+                    </div>
+                    <button class="btn-premium" onclick="downloadCVDocument()"><i class="fas fa-download"></i> Compile & Export Portfolio</button>
+                </div>
+
+                <div class="resume-preview-panel" id="cv-preview-element"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing-section reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ecosystem Subscription Access</h2>
+                <p>Unlock profound computational value, dedicated representation, and automated indexing.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="glass-card pricing-card">
+                    <h3>Free Tier</h3>
+                    <div class="price-tag">$0</div>
+                    <ul style="margin:20px 0; text-align:left; display:flex; flex-direction:column; gap:10px; color:var(--text-muted);">
+                        <li><i class="fas fa-check" style="color:var(--primary);"></i> 5 Active Postings Tracking</li>
+                        <li><i class="fas fa-check" style="color:var(--primary);"></i> Standard Search Filter</li>
+                        <li><i class="fas fa-times" style="color:red;"></i> No Deep AI Analytics</li>
+                    </ul>
+                    <button class="btn-secondary" style="width:100%; justify-content:center;" onclick="openPaymentGateway('Free Subscription', '$0')">Initialize Tier</button>
+                </div>
+                <div class="glass-card pricing-card popular">
+                    <h3>Pro Track</h3>
+                    <div class="price-tag">$49</div>
+                    <ul style="margin:20px 0; text-align:left; display:flex; flex-direction:column; gap:10px; color:var(--text-muted);">
+                        <li><i class="fas fa-check" style="color:var(--primary);"></i> Unlimited Pipeline Indexing</li>
+                        <li><i class="fas fa-check" style="color:var(--primary);"></i> Quantum AI Career Suite</li>
+                        <li><i class="fas fa-check" style="color:var(--primary);"></i> Immediate Candidate Push</li>
+                    </ul>
+                    <button class="btn-premium" style="width:100%; justify-content:center;" onclick="openPaymentGateway('Pro Access Track', '$49')">Acquire Pro Access</button>
+                </div>
+                <div class="glass-card pricing-card">
+                    <h3>Business Track</h3>
+                    <div class="price-tag">$149</div>
+                    <ul style="margin:20px 0; text-align:left; display:flex; flex-direction:column; gap:10px; color:var(--text-muted);">
+                        <li><i class="fas fa-check" style="color:var(--primary);"></i> Advanced Sourcing Engine</li>
+                        <li><i class="fas fa-check" style="color:var(--primary);"></i> ATS Pipeline Syncing</li>
+                        <li><i class="fas fa-check" style="color:var(--primary);"></i> Priority Account Architects</li>
+                    </ul>
+                    <button class="btn-secondary" style="width:100%; justify-content:center;" onclick="openPaymentGateway('Business Scale Track', '$149')">Deploy Scale</button>
+                </div>
+                <div class="glass-card pricing-card">
+                    <h3>Enterprise Scale</h3>
+                    <div class="price-tag">$499</div>
+                    <ul style="margin:20px 0; text-align:left; display:flex; flex-direction:column; gap:10px; color:var(--text-muted);">
+                        <li><i class="fas fa-check" style="color:var(--primary);"></i> Unlimited Sourcing Channels</li>
+                        <li><i class="fas fa-check" style="color:var(--primary);"></i> Custom Internal Fine-Tuning</li>
+                        <li><i class="fas fa-check" style="color:var(--primary);"></i> Dedicated Agent SLA</li>
+                    </ul>
+                    <button class="btn-secondary" style="width:100%; justify-content:center;" onclick="openPaymentGateway('Enterprise Provision Scale', '$499')">Provision System</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>Verified Success Matrices</h2>
+                <p>Read communications from verified global engineers who captured life-altering offers.</p>
+            </div>
+            <div class="testimonials-container" id="global-testimonials-renderer"></div>
+        </div>
+    </section>
+
+    <section class="blog-section reveal" id="blog-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Deep Knowledge Analytics & Insights</h2>
+                <p>Stay ahead of paradigm shifts with bleeding-edge technology stack analysis.</p>
+            </div>
+            <div class="blog-grid" id="global-blog-renderer"></div>
+        </div>
+    </section>
+
+    <section class="faq-section reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>System Architecture FAQ</h2>
+                <p>Comprehensive system behavior blueprints and operational documentation parameters.</p>
+            </div>
+            <div class="faq-layout" id="global-faq-accordion"></div>
+        </div>
+    </section>
+
+    <section class="contact-section reveal" id="contact-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Initialize Secure Ingestion Channel</h2>
+                <p>Submit secure communication tokens directly to system operational dispatch coordinators.</p>
+            </div>
+            <div class="glass-card contact-layout">
+                <form id="system-contact-form" onsubmit="handleSecureContactSubmission(event)">
+                    <div class="form-control">
+                        <label>Identification Title Name</label>
+                        <input type="text" id="contact-name" required>
+                    </div>
+                    <div class="form-control">
+                        <label>Secure Network Contact Email</label>
+                        <input type="email" id="contact-email" required>
+                    </div>
+                    <div class="form-control">
+                        <label>Secure Communication Phone Link</label>
+                        <input type="text" id="contact-phone" required>
+                    </div>
+                    <div class="form-control">
+                        <label>Encrypted Text Payload Message</label>
+                        <textarea id="contact-msg" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-premium" style="width:100%; justify-content:center;">Dispatch Communications Stream</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="margin-bottom:20px;">
+                        <i class="fas fa-brain"></i> AI Job Finder Pro
+                    </a>
+                    <p style="line-height:1.6; margin-top:15px;">Next-generation autonomous system layer optimized to handle full stack discovery and professional routing for advanced technology workers worldwide.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Ecosystem Hubs</h4>
+                    <ul>
+                        <li><a href="#jobs-section">Marketplace Roles</a></li>
+                        <li><a href="#companies-section">Ecosystem Conglomerates</a></li>
+                        <li><a href="#ai-suite-section">Neural Suite</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Operational Docs</h4>
+                    <ul>
+                        <li><a href="#">Privacy Protocol Matrix</a></li>
+                        <li><a href="#">Terms of Architecture Service</a></li>
+                        <li><a href="#">Cryptographic Compliance SLA</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ecosystem Matrix Handles</h4>
+                    <div style="display:flex; gap:15px; font-size:1.3rem; margin-top:10px;">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AI Job Finder Pro Ecosystem Layer Platform Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="login-modal">
+        <div class="glass-card modal-box">
+            <div class="modal-header">
+                <h3 style="font-size:1.5rem; font-weight:700;">Ecosystem Gateway</h3>
+                <i class="fas fa-times close-modal" onclick="closeModal('login-modal')"></i>
+            </div>
+            <form onsubmit="handleSecurityAuth(event, 'login')">
+                <div class="form-control">
+                    <label>Identity Network Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-control">
+                    <label>Passphrase Token</label>
+                    <input type="password" required>
+                </div>
+                <button type="submit" class="btn-premium" style="width:100%; justify-content:center; margin-top:15px;">Unlock Session</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="payment-modal">
+        <div class="glass-card modal-box" id="modalContent">
+            <div class="modal-header" id="payment-modal-header">
+                <h3 style="font-size:1.3rem; font-weight:700;" id="paymentModalTitle">Secure Gateway Billing</h3>
+                <i class="fas fa-times close-modal" onclick="closePaymentModal()"></i>
+            </div>
+            <p id="modalTargetDetails" style="color:var(--text-muted); font-size:0.95rem; margin-bottom:20px; text-align:center;"></p>
+            
+            <form id="paymentForm" onsubmit="executeGatewayPayment(event)">
+                <div class="form-control">
+                    <label>Card Number (Karta raqami)</label>
+                    <input type="text" placeholder="8600 0000 0000 0000" maxlength="19" required pattern="\\d{4}\\s?\\d{4}\\s?\\d{4}\\s?\\d{4}">
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                    <div class="form-control">
+                        <label>Expiry Date</label>
+                        <input type="text" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="form-control">
+                        <label>CVC/CVV</label>
+                        <input type="password" placeholder="***" maxlength="3" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-premium" id="payButton" style="width:100%; justify-content:center; margin-top:10px;">Pay Now & Confirm</button>
+            </form>
+
+            <div class="receipt-card" id="receiptCard">
+                <div class="success-icon">✓</div>
+                <h3 style="margin-bottom:10px; color:var(--white);">Payment Successful!</h3>
+                <p id="receiptDetails" style="color: var(--text-muted); font-size: 14px; line-height: 1.6; text-align:left; background:rgba(0,0,0,0.2); padding:15px; border-radius:10px; margin-bottom:15px;"></p>
+                <div style="font-size: 12px; color: var(--primary);">This window will automatically close in 5 seconds...</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="chat-widget-wrapper">
+        <div class="chat-trigger-btn" onclick="toggleChatWindowPanel()">
+            <i class="fas fa-comment-dots"></i>
+        </div>
+        <div class="glass-card chat-window" id="chat-window-pane">
+            <div class="chat-header">
+                <span><i class="fas fa-robot"></i> System Advisor Node</span>
+                <i class="fas fa-times" style="cursor:pointer;" onclick="toggleChatWindowPanel()"></i>
+            </div>
+            <div class="chat-messages" id="chat-messages-box">
+                <div class="chat-msg bot">System interface live. Query me regarding tech roadmaps, jobs strategy, or frontend architectures.</div>
+            </div>
+            <div class="chat-suggestions-chips">
+                <span class="chat-chip" onclick="triggerPresetChatQuery('Qanday ish topsam bo\'ladi?')">Qanday ish topsam bo'ladi?</span>
+                <span class="chat-chip" onclick="triggerPresetChatQuery('Frontend uchun nima o\'rganish kerak?')">Frontend nima kerak?</span>
+                <span class="chat-chip" onclick="triggerPresetChatQuery('React roadmap')">React roadmap</span>
+                <span class="chat-chip" onclick="triggerPresetChatQuery('Backend roadmap')">Backend roadmap</span>
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="chat-terminal-input-field" placeholder="Transmit query command..." onkeydown="if(event.key === 'Enter') dispatchUserChatMessage()">
+                <button class="btn-premium" style="padding:10px;" onclick="dispatchUserChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DATA_CATEGORIES = ["Frontend", "Backend", "Full Stack", "Mobile", "UI UX", "Graphic Design", "DevOps", "AI", "ML", "Cyber Security", "Data Science", "Marketing", "Sales", "Finance"];
+        
+        const DATA_COMPANIES_NAMES = [
+            "Apple Inc.", "Google LLC", "Microsoft Corp.", "Amazon Web Services", "Netflix Streaming", "Meta Platforms", "Tesla Autonomous", "Adobe Systems"
+        ];
+
+        const DATA_COMPANIES = [];
+        DATA_COMPANIES_NAMES.forEach((name, idx) => {
+            DATA_COMPANIES.push({
+                id: idx + 1,
+                name: name,
+                rating: (4.5 + (idx % 4) * 0.1).toFixed(1),
+                openJobs: 12 + (idx % 3) * 6,
+                price: idx === 0 ? "$29.99" : (idx === 1 ? "$24.99" : "$19.99"),
+                desc: `Premier verified infrastructural hub leading high-scale ecosystem operations and technology infrastructure nodes globally.`
+            });
+        });
+
+        const JOB_TITLES_POOL = {
+            "Frontend": ["Frontend Architect", "Senior UI Engineer", "React System Developer", "Web Applications Specialist"],
+            "Backend": ["Distributed Systems Architect", "Database Engine Specialist", "NodeJS Core Engineer", "Python Backend Lead"],
+            "Full Stack": ["Full Stack Generalist", "Product Engineer", "Ecosystem Solution Architect"],
+            "DevOps": ["Cloud Infrastructure Engineer", "Kubernetes Pipeline Expert", "Site Reliability Architect"],
+            "AI": ["Neural Network Scientist", "LLM Fine-Tuning Architect", "Generative Prompt Engineer"],
+            "UI UX": ["Lead Product Experience Designer", "Interaction Architect", "Design System Specialist"]
+        };
+
+        const GEOGRAPHIES = ["Remote, Global", "San Francisco, CA", "London, UK", "Berlin, DE", "Tokyo, JP", "Austin, TX"];
+        const EXP_LEVELS = ["Junior", "Mid", "Senior", "Lead/Executive"];
+        const SALARY_RANGES = [80000, 110000, 140000, 190000, 240000];
+
+        const DATA_JOBS = [];
+        for (let i = 1; i <= 100; i++) {
+            const cat = DATA_CATEGORIES[i % DATA_CATEGORIES.length];
+            const pool = JOB_TITLES_POOL[cat] || [`${cat} System Specialist`, `Senior ${cat} Architect`];
+            const title = pool[i % pool.length];
+            const comp = DATA_COMPANIES[i % DATA_COMPANIES.length];
+            const exp = EXP_LEVELS[i % EXP_LEVELS.length];
+            const geo = GEOGRAPHIES[i % GEOGRAPHIES.length];
+            const type = i % 3 === 0 ? "Contract" : "Full-Time";
+            const locType = i % 2 === 0 ? "Remote" : (i % 3 === 0 ? "Hybrid" : "Onsite");
+            const sal = SALARY_RANGES[i % SALARY_RANGES.length] + (i * 250);
+
+            DATA_JOBS.push({
+                id: i,
+                company: comp.name,
+                position: title,
+                category: cat,
+                salary: `$${(sal/1000).toFixed(0)}k - $${((sal+30000)/1000).toFixed(0)}k`,
+                salaryRaw: sal,
+                experience: exp,
+                location: geo,
+                jobType: type,
+                remoteStatus: locType,
+                price: comp.price,
+                tags: [cat, locType, exp]
+            });
+        }
+
+        const DATA_TESTIMONIALS = [];
+        for (let i = 1; i <= 20; i++) {
+            DATA_TESTIMONIALS.push({
+                name: `Architect Node ${i}`,
+                role: `Senior Engineer at ${DATA_COMPANIES_NAMES[i % DATA_COMPANIES_NAMES.length]}`,
+                text: `The AI Vector alignment engine matched me to an ideal team structure inside of 48 hours. Phenomenal system execution paradigm.`
+            });
+        }
+
+        const DATA_BLOGS = [];
+        for (let i = 1; i <= 20; i++) {
+            DATA_BLOGS.push({
+                title: `Paradigm Shifts in Technology Stacks Vol. ${i}`,
+                date: `June ${i}, 2026`,
+                excerpt: `Deconstructing micro-frontend runtimes, serverless edge database clusters, and next-generation neural integration models.`
+            });
+        }
+
+        const DATA_FAQ = [];
+        for (let i = 1; i <= 25; i++) {
+            DATA_FAQ.push({
+                q: `System Operational Query Directive #${i}: How does the pipeline match talent vectors?`,
+                a: `The system translates clean text components into structural multidimensional tensor values, analyzing semantic weights against global enterprise vacancies.`
+            });
+        }
+
+        let currentJobsLimit = 10;
+        const TYPING_STRINGS = ["With Automated AI Systems", "Inside Top Fortune 500 Giants", "Across Borderless Remote Teams"];
+        let typingIdx = 0, charIdx = 0, isDeleting = false;
+
+        let billingTargetName = "";
+        let billingTargetPrice = "";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initializeUIPanels();
+            runTypingEngine();
+            initializeScrollTracking();
+            initializeIntersectionObservers();
+            triggerCounterAnimations();
+            updateCVPreview();
+        });
+
+        function initializeUIPanels() {
+            const catList = document.getElementById("category-filter-list");
+            catList.innerHTML = DATA_CATEGORIES.map(c => `
+                <label class="checkbox-label">
+                    <input type="checkbox" value="${c}" class="filter-cat" onchange="applyFiltersAndSort()"> ${c}
+                </label>
+            `).join('');
+
+            const tagContainer = document.getElementById("dynamic-popular-tags");
+            tagContainer.innerHTML = ["Frontend", "Backend", "Remote", "AI", "Cyber Security"].map(t => `
+                <span class="tag" onclick="togglePopularTag('${t}', this)">${t}</span>
+            `).join('');
+
+            const compRenderer = document.getElementById("global-companies-renderer");
+            compRenderer.innerHTML = DATA_COMPANIES.map(c => `
+                <div class="glass-card company-card" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                    <div>
+                        <div class="comp-logo-big">${c.name.charAt(0)}</div>
+                        <h3>${c.name}</h3>
+                        <span class="verified-badge"><i class="fas fa-check-circle"></i> Verified</span>
+                        <div class="comp-rating" style="margin-top:10px;"><i class="fas fa-star"></i> ${c.rating}</div>
+                        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:15px; min-height:60px;">${c.desc}</p>
+                    </div>
+                    <div>
+                        <div style="font-weight:700; font-size:0.9rem; margin-bottom:15px; color:var(--accent);">${c.openJobs} Active Roles</div>
+                        <button class="btn-premium" style="width:100%; justify-content:center; padding:10px;" onclick="openPaymentGateway('${c.name}', '${c.price}')">Apply Now</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const testRenderer = document.getElementById("global-testimonials-renderer");
+            testRenderer.innerHTML = DATA_TESTIMONIALS.map(t => `
+                <div class="glass-card">
+                    <p style="font-style:italic; line-height:1.6; color:var(--text-muted);">"${t.text}"</p>
+                    <div class="user-meta-info">
+                        <div class="user-avatar-placeholder">${t.name.charAt(0)}</div>
+                        <div>
+                            <h4 style="font-size:0.95rem; font-weight:700;">${t.name}</h4>
+                            <p style="font-size:0.8rem; color:var(--text-muted);">${t.role}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            const blogRenderer = document.getElementById("global-blog-renderer");
+            blogRenderer.innerHTML = DATA_BLOGS.map(b => `
+                <div class="glass-card blog-card">
+                    <div class="blog-thumb"></div>
+                    <div class="blog-content">
+                        <span style="font-size:0.75rem; color:var(--primary); font-weight:700;">${b.date}</span>
+                        <h3 style="margin-top:10px;">${b.title}</h3>
+                        <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5;">${b.excerpt}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            const faqRenderer = document.getElementById("global-faq-accordion");
+            faqRenderer.innerHTML = DATA_FAQ.map((f, idx) => `
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaqAccordionItem(this)">
+                        <span>${f.q}</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-body">
+                        <p>${f.a}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            applyFiltersAndSort();
+            initializeWishlistStates();
+            setupThemeManager();
+        }
+
+        function applyFiltersAndSort() {
+            const searchKeyword = document.getElementById("search-keyword").value.toLowerCase();
+            const searchLoc = document.getElementById("search-location").value.toLowerCase();
+            
+            const activeCats = Array.from(document.querySelectorAll(".filter-cat:checked")).map(el => el.value);
+            const activeExps = Array.from(document.querySelectorAll(".filter-exp:checked")).map(el => el.value);
+            const activeLocTypes = Array.from(document.querySelectorAll(".filter-location-type:checked")).map(el => el.value);
+
+            let filtered = DATA_JOBS.filter(job => {
+                const matchesKeyword = job.position.toLowerCase().includes(searchKeyword) || job.company.toLowerCase().includes(searchKeyword);
+                const matchesLocation = job.location.toLowerCase().includes(searchLoc) || job.remoteStatus.toLowerCase().includes(searchLoc);
+                const matchesCat = activeCats.length === 0 || activeCats.includes(job.category);
+                const matchesExp = activeExps.length === 0 || activeExps.includes(job.experience);
+                const matchesLocType = activeLocTypes.length === 0 || activeLocTypes.includes(job.remoteStatus);
+
+                return matchesKeyword && matchesLocation && matchesCat && matchesExp && matchesLocType;
+            });
+
+            const sortVal = document.getElementById("jobs-sort-engine").value;
+            if (sortVal === "salary-high") {
+                filtered.sort((a, b) => b.salaryRaw - a.salaryRaw);
+            } else if (sortVal === "salary-low") {
+                filtered.sort((a, b) => a.salaryRaw - b.salaryRaw);
+            }
+
+            document.getElementById("total-jobs-count").innerText = DATA_JOBS.length;
+            document.getElementById("displayed-jobs-count").innerText = Math.min(currentJobsLimit, filtered.length);
+
+            renderJobsToDOM(filtered.slice(0, currentJobsLimit));
+        }
+
+        function renderJobsToDOM(jobsArray) {
+            const container = document.getElementById("global-jobs-renderer");
+            if(jobsArray.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:40px; color:var(--text-muted); width:100%;">No records found matching parameters.</div>`;
+                return;
+            }
+
+            const favorites = JSON.parse(localStorage.getItem("ai_job_favorites") || "[]");
+            const saves = JSON.parse(localStorage.getItem("ai_job_saves") || "[]");
+
+            container.innerHTML = jobsArray.map(j => {
+                const isFav = favorites.includes(j.id) ? "active" : "";
+                const isSave = saves.includes(j.id) ? "active" : "";
+                return `
+                    <div class="glass-card job-card">
+                        <div class="comp-logo-box">${j.company.charAt(0)}</div>
+                        <div class="job-details-meta">
+                            <h3>${j.position}</h3>
+                            <div class="job-info-line">
+                                <span><i class="far fa-building"></i> ${j.company}</span>
+                                <span><i class="fas fa-map-marker-alt"></i> ${j.location} (${j.remoteStatus})</span>
+                                <span><i class="far fa-money-bill-alt"></i> ${j.salary}</span>
+                            </div>
+                            <div class="job-tags-container">
+                                ${j.tags.map(t => `<span class="job-mini-tag">${t}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="job-card-actions">
+                            <div class="action-icon-row">
+                                <button class="icon-btn ${isFav}" onclick="toggleMetricTrack(${j.id}, 'fav', this)"><i class="fas fa-heart"></i></button>
+                                <button class="icon-btn save-btn ${isSave}" onclick="toggleMetricTrack(${j.id}, 'save', this)"><i class="fas fa-bookmark"></i></button>
+                            </div>
+                            <button class="btn-premium" style="padding:10px 20px; font-size:0.85rem;" onclick="openPaymentGateway('${j.position} - ${j.company}', '${j.price}')">Apply Role</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function triggerInfiniteScroll() {
+            currentJobsLimit += 10;
+            applyFiltersAndSort();
+            showToastMessage("Loaded more active roles from infrastructure layer.");
+        }
+
+        function togglePopularTag(tag, element) {
+            document.querySelectorAll(".popular-tags .tag").forEach(el => el.classList.remove("active"));
+            element.classList.add("active");
+            document.getElementById("search-keyword").value = tag;
+            applyFiltersAndSort();
+        }
+
+        function handleSearchSuggestions() {
+            const input = document.getElementById("search-keyword").value.toLowerCase();
+            const box = document.getElementById("suggestions-dropdown");
+            if(input.length < 2) { box.style.display = "none"; return; }
+
+            const pool = ["Frontend Developer", "Backend Engineer", "Full Stack Architect", "DevOps Cloud Expert", "AI Engineer", "Cyber Security Analyst", "React Architect", "Node Infrastructure Expert"];
+            const filtered = pool.filter(p => p.toLowerCase().includes(input));
+
+            if(filtered.length > 0) {
+                box.style.display = "block";
+                box.innerHTML = filtered.map(f => `<div class="suggestion-item" onclick="selectSuggestionItem('${f}')">${f}</div>`).join('');
+            } else {
+                box.style.display = "none";
+            }
+        }
+
+        function selectSuggestionItem(val) {
+            document.getElementById("search-keyword").value = val;
+            document.getElementById("suggestions-dropdown").style.display = "none";
+            applyFiltersAndSort();
+        }
+
+        function executeAdvancedSearch() {
+            applyFiltersAndSort();
+            showToastMessage("AI Semantic Search Execution Loop Complete.");
+        }
+
+        let currentAIModule = "";
+        function triggerAISuite(moduleType) {
+            currentAIModule = moduleType;
+            const inputWrapper = document.getElementById("ai-input-wrapper");
+            const label = document.getElementById("ai-input-label");
+            const title = document.getElementById("ai-suite-title");
+            const desc = document.getElementById("ai-suite-desc");
+            const terminal = document.getElementById("ai-terminal-output");
+
+            inputWrapper.style.display = "flex";
+            terminal.innerText = `// Module [${moduleType.toUpperCase()}] mounted. Awaiting structural dataset injection...`;
+
+            if(moduleType === 'resume') {
+                title.innerText = "Neural Resume Analyzer Node";
+                desc.innerText = "Upload or paste plaintext resume contexts. System runs multi-point cross reference checking against active ATS templates.";
+                label.innerText = "Plaintext Resume Structural Layout";
+            } else if (moduleType === 'advice') {
+                title.innerText = "Executive Strategic Advice Matrix";
+                desc.innerText = "Specify targeted career goals or complex architectural industry problems.";
+                label.innerText = "Career Objective Targets Statement";
+            } else if (moduleType === 'gap') {
+                title.innerText = "Skill Gap Detection Engine";
+                desc.innerText = "Submit existing technical arrays to isolate structural competitive discrepancies.";
+                label.innerText = "Current Engineering Skillsets Matrix";
+            } else if (moduleType === 'interview') {
+                title.innerText = "Simulated Corporate Technical Interview Simulator";
+                desc.innerText = "Input desired stack frameworks to trigger responsive technical evaluation metrics.";
+                label.innerText = "Targeted Technical Architecture Role";
+            } else if (moduleType === 'roadmap') {
+                title.innerText = "Hyper-Personalized Milestone Roadmap System";
+                desc.innerText = "Specify current seniority metrics and target infrastructure objectives.";
+                label.innerText = "Objective Target Track Metrics";
+            } else if (moduleType === 'estimator') {
+                title.innerText = "Neural Multi-Point Compensation Matrix Estimator";
+                desc.innerText = "Provide skills array, location targets, and experience parameters.";
+                label.innerText = "Vector Specifications Input";
+            }
+        }
+
+        function processAIComputation() {
+            const rawVal = document.getElementById("ai-suite-input-field").value;
+            const terminal = document.getElementById("ai-terminal-output");
+            if(!rawVal.trim()) { showToastMessage("Cannot process null values on neural clusters."); return; }
+
+            terminal.innerText = `// Initializing Neural Processing Layers...\n// Parsing Vectors...\n// Computing Ecosystem Taxonomy Matrix...\n\n`;
+            
+            setTimeout(() => {
+                if(currentAIModule === 'resume') {
+                    terminal.innerText += `[SUCCESS] Analysis Cycle Complete:\n- Score Metric: 89/100 ATS Match Efficiency.\n- Detected Discrepancy: Insufficient deep references to microservice orchestration layers.\n- Recommendation: Enhance phrasing regarding distributed systems operations.`;
+                } else if (currentAIModule === 'advice') {
+                    terminal.innerText += `[SUCCESS] Strategic Advice Generated:\n- Track Shift: Transition from technical execution to systems governance architectural profiles.\n- Focus Area: Target enterprise frameworks within fintech paradigms. High traction visibility observed.`;
+                } else {
+                    terminal.innerText += `[SUCCESS] Neural Matrix Processing complete for module [${currentAIModule.toUpperCase()}]. Optimization loops generated. Pipeline successfully updated.`;
+                }
+            }, 1200);
+        }
+
+        function calculateCompensationData() {
+            const skill = document.getElementById("calc-skill").value;
+            const exp = document.getElementById("calc-exp").value;
+            const country = document.getElementById("calc-country").value;
+
+            let baseline = 90000;
+            if(skill === "AI / ML") baseline += 40000;
+            if(skill === "Backend") baseline += 15000;
+            if(exp === "Senior") baseline += 60000;
+            if(exp === "Lead") baseline += 90000;
+            if(country === "US") baseline += 50000;
+
+            document.getElementById("salary-output-display").innerText = `$${(baseline/1000).toFixed(0)}k`;
+            showToastMessage("Compensation simulation matrix calculation complete.");
+        }
+
+        function updateCVPreview() {
+            const name = document.getElementById("cv-name").value;
+            const email = document.getElementById("cv-email").value;
+            const phone = document.getElementById("cv-phone").value;
+            const skills = document.getElementById("cv-skills").value;
+            const exp = document.getElementById("cv-exp").value;
+            const edu = document.getElementById("cv-edu").value;
+
+            const preview = document.getElementById("cv-preview-element");
+            preview.innerHTML = `
+                <div style="border-bottom: 2px solid #334155; padding-bottom:15px; margin-bottom:15px;">
+                    <h2 style="font-size:1.8rem; font-weight:800; color:#0f172a; margin:0;">${name}</h2>
+                    <p style="font-size:0.85rem; color:#64748b; margin-top:5px;">${email} | ${phone}</p>
+                </div>
+                <div style="margin-bottom:15px;">
+                    <h4 style="text-transform:uppercase; font-size:0.85rem; color:#1e293b; letter-spacing:1px; margin-bottom:5px;">Core Expertise Stack Matrix</h4>
+                    <p style="font-size:0.9rem; line-height:1.4;">${skills}</p>
+                </div>
+                <div style="margin-bottom:15px;">
+                    <h4 style="text-transform:uppercase; font-size:0.85rem; color:#1e293b; letter-spacing:1px; margin-bottom:5px;">Professional Positions Records</h4>
+                    <p style="font-size:0.9rem; line-height:1.5; white-space: pre-wrap;">${exp}</p>
+                </div>
+                <div>
+                    <h4 style="text-transform:uppercase; font-size:0.85rem; color:#1e293b; letter-spacing:1px; margin-bottom:5px;">Academic Foundations</h4>
+                    <p style="font-size:0.9rem; line-height:1.4;">${edu}</p>
+                </div>
+            `;
+        }
+
+        function downloadCVDocument() {
+            showToastMessage("Compiling production CV document buffer sequence...");
+            setTimeout(() => {
+                alert("CV compilation engine successfully executed.");
+            }, 800);
+        }
+
+        // ==========================================================================
+        // TO'LOV GATEWAY MANTIQI (YANGI INTEGRATSIYA)
+        // ==========================================================================
+        function openPaymentGateway(targetName, price) {
+            billingTargetName = targetName;
+            billingTargetPrice = price;
+
+            document.getElementById("modalTargetDetails").innerText = `Billing Structure Asset: ${targetName} (${price})`;
+            
+            // Holatlarni reset qilish
+            document.getElementById("paymentForm").style.display = "block";
+            document.getElementById("payment-modal-header").style.display = "flex";
+            document.getElementById("receiptCard").classList.remove("active");
+
+            openModal("payment-modal");
+        }
+
+        function closePaymentModal() {
+            closeModal("payment-modal");
+        }
+
+        function executeGatewayPayment(e) {
+            e.preventDefault();
+
+            const payBtn = document.getElementById("payButton");
+            payBtn.innerText = "Processing Securing Network...";
+            payBtn.disabled = true;
+
+            setTimeout(() => {
+                // Formani yashirish
+                document.getElementById("paymentForm").style.display = "none";
+                document.getElementById("payment-modal-header").style.display = "none";
+
+                // Chek ma'lumotlarini yozish
+                const timestamp = new Date().toLocaleString();
+                const transactionId = "TXN-2026-" + Math.floor(100000 + Math.random() * 900000);
+                
+                document.getElementById("receiptDetails").innerHTML = `
+                    <strong>Ecosystem Item:</strong> ${billingTargetName}<br>
+                    <strong>Amount Debited:</strong> ${billingTargetPrice}<br>
+                    <strong>Gateway Clear Time:</strong> ${timestamp}<br>
+                    <strong>Cryptographic ID:</strong> ${transactionId}
+                `;
+
+                // Chekni ko'rsatish
+                document.getElementById("receiptCard").classList.add("active");
+
+                // 5 soniyadan keyin oynani avtomatik yopish
+                setTimeout(() => {
+                    closePaymentModal();
+                    payBtn.innerText = "Pay Now & Confirm";
+                    payBtn.disabled = false;
+                    showToastMessage("Transaction verified. Profile pipeline upgraded.");
+                }, 5000);
+
+            }, 1200);
+        }
+
+        function toggleChatWindowPanel() {
+            document.getElementById("chat-window-pane").classList.toggle("active");
+        }
+
+        function triggerPresetChatQuery(txt) {
+            document.getElementById("chat-terminal-input-field").value = txt;
+            dispatchUserChatMessage();
+        }
+
+        function dispatchUserChatMessage() {
+            const inputField = document.getElementById("chat-terminal-input-field");
+            const msg = inputField.value.trim();
+            if(!msg) return;
+
+            const container = document.getElementById("chat-messages-box");
+            container.innerHTML += `<div class="chat-msg user">${msg}</div>`;
+            inputField.value = "";
+            container.scrollTop = container.scrollHeight;
+
+            setTimeout(() => {
+                let resp = "Query registered on global indexing schemas. Deep learning parameters matching response paradigms...";
+                const text = msg.toLowerCase();
+
+                if(text.includes("ish topsam bo'ladi")) {
+                    resp = "Platformamizda profilingizni mukammal to'ldiring, Neural Resume Analyzer orqali CVingizni tekshiring va premium vakansiyalarga to'g'ridan-to'g'ri token jo'nating.";
+                } else if(text.includes("frontend") && text.includes("o'rganish")) {
+                    resp = "Premium Frontend yo'nalishi uchun: Modern HTML5/CSS3, Advanced JavaScript (ES6+), TypeScript, React/Next.js, State Management (Zustand) arxitekturalarini o'rganishingiz zarur.";
+                } else if(text.includes("react roadmap")) {
+                    resp = "React Roadmap Matrix: Fundamentals -> Hooks API -> Context -> State Engines (Zustand/Redux) -> Next.js Server Components -> SSR Rendering Optimization.";
+                } else if(text.includes("backend roadmap")) {
+                    resp = "Backend Infrastructure Roadmap: Node.js/Go -> RESTful & GraphQL Design -> PostgreSQL/MongoDB -> Redis Pipelines -> Docker -> Kubernetes.";
+                }
+
+                container.innerHTML += `<div class="chat-msg bot">${resp}</div>`;
+                container.scrollTop = container.scrollHeight;
+            }, 700);
+        }
+
+        function showToastMessage(msg) {
+            const container = document.getElementById("toast-container");
+            const t = document.createElement("div");
+            t.className = "toast";
+            t.innerHTML = `<i class="fas fa-info-circle" style="color:var(--primary);"></i> <span>${msg}</span>`;
+            container.appendChild(t);
+            setTimeout(() => t.remove(), 4000);
+        }
+
+        function toggleFaqAccordionItem(element) {
+            element.parentElement.classList.toggle("active");
+        }
+
+        function openModal(id) { document.getElementById(id).classList.add("active"); }
+        function closeModal(id) { document.getElementById(id).classList.remove("active"); }
+
+        function handleSecurityAuth(e, type) {
+            e.preventDefault();
+            closeModal('login-modal');
+            showToastMessage("Session Authorization token successfully minted.");
+        }
+
+        function handleSecureContactSubmission(e) {
+            e.preventDefault();
+            showToastMessage("Inbound message payload validated and encrypted successfully.");
+            document.getElementById("system-contact-form").reset();
+        }
+
+        function toggleMetricTrack(id, type, btn) {
+            btn.classList.toggle("active");
+            const storageKey = type === 'fav' ? "ai_job_favorites" : "ai_job_saves";
+            let state = JSON.parse(localStorage.getItem(storageKey) || "[]");
+            if(state.includes(id)) {
+                state = state.filter(x => x !== id);
+                showToastMessage("Tracking record terminated.");
+            } else {
+                state.push(id);
+                showToastMessage("Tracking record initiated successfully.");
+            }
+            localStorage.setItem(storageKey, JSON.stringify(state));
+        }
+
+        function initializeWishlistStates() {
+            if(!localStorage.getItem("ai_job_favorites")) localStorage.setItem("ai_job_favorites", JSON.stringify([]));
+            if(!localStorage.getItem("ai_job_saves")) localStorage.setItem("ai_job_saves", JSON.stringify([]));
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById("main-nav-links").classList.toggle("active");
+        }
+
+        function setupThemeManager() {
+            const btn = document.getElementById("theme-btn");
+            btn.addEventListener("click", () => {
+                document.body.classList.toggle("light-mode");
+                const icon = btn.querySelector("i");
+                if(document.body.classList.contains("light-mode")) {
+                    icon.className = "fas fa-sun";
+                    showToastMessage("Illumination light engine configured.");
+                } else {
+                    icon.className = "fas fa-moon";
+                    showToastMessage("Quantum Dark mode engine restored.");
+                }
+            });
+        }
+
+        function runTypingEngine() {
+            const target = document.getElementById("typing-hero-target");
+            let currentStr = TYPING_STRINGS[typingIdx];
+
+            if (isDeleting) charIdx--;
+            else charIdx++;
+
+            target.innerText = currentStr.substring(0, charIdx);
+            let speed = isDeleting ? 40 : 80;
+
+            if (!isDeleting && charIdx === currentStr.length) {
+                speed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                typingIdx = (typingIdx + 1) % TYPING_STRINGS.length;
+                speed = 400;
+            }
+
+            setTimeout(runTypingEngine, speed);
+        }
+
+        function initializeScrollTracking() {
+            window.addEventListener("scroll", () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                document.getElementById("scroll-progress").style.width = scrolled + "%";
+
+                const nav = document.querySelector(".navbar");
+                if (window.scrollY > 50) nav.classList.add("scrolled");
+                else nav.classList.remove("scrolled");
+
+                const btt = document.getElementById("back-to-top");
+                if (window.scrollY > 400) btt.classList.add("visible");
+                else btt.classList.remove("visible");
+            });
+
+            document.getElementById("back-to-top").addEventListener("click", () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        function initializeIntersectionObservers() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add("active");
+                });
+            }, { threshold: 0.05 });
+
+            document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+        }
+
+        function triggerCounterAnimations() {
+            const counters = document.querySelectorAll(".counter");
+            counters.forEach(counter => {
+                const target = +counter.getAttribute("data-target");
+                const duration = 2000;
+                const step = target / (duration / 16);
+
+                let current = 0;
+                const update = () => {
+                    current += step;
+                    if(current < target) {
+                        counter.innerText = target === 99 ? Math.floor(current) + "%" : formatStatNumber(Math.floor(current)) + "+";
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.innerText = target === 99 ? "99%" : formatStatNumber(target) + "+";
+                    }
+                };
+                requestAnimationFrame(update);
+            });
+        }
+
+        function formatStatNumber(num) {
+            if(num >= 1000000) return (num/1000000).toFixed(0) + "M";
+            if(num >= 1000) return (num/1000).toFixed(0) + "K";
+            return num;
+        }
+    </script>
+</body>
+</html>
